@@ -45,14 +45,22 @@ def translate(text, tokenizer, model, device):
     return processor.postprocess_batch(decoded, lang="tam_Taml")[0]
 
 def predict(text, tokenizer, model, device):
-    inputs = tokenizer(text, return_tensors="pt",
-                       truncation=True, max_length=128).to(device)
+    inputs = tokenizer(
+        text,
+        return_tensors="pt",
+        truncation=True,
+        max_length=128
+    ).to(device)
 
     with torch.inference_mode():
-        probabilities = torch.softmax(model(**inputs).logits, dim=1)[0]
+        logits = model(**inputs).logits
+        probabilities = torch.softmax(logits, dim=1)[0]
 
-    label = int(probabilities.argmax())
-    return label, float(probabilities[label]) * 100
+    return {
+        "label": int(probabilities.argmax()),
+        "non_sarcastic": float(probabilities[0]) * 100,
+        "sarcastic": float(probabilities[1]) * 100
+    }
 
 headline = st.text_area("Enter an English headline")
 
@@ -64,7 +72,12 @@ if st.button("Translate and Detect Sarcasm"):
             try:
                 tt, tm, ct, cm, device = load_models()
                 tamil = translate(headline, tt, tm, device)
-                label, confidence = predict(tamil, ct, cm, device)
+                result = predict(tamil, ct, cm, device)
+
+                st.subheader("Sarcasm Prediction")
+                st.write("Sarcastic" if result["label"] == 1 else "Non-sarcastic")
+                st.write(f"Non-sarcastic: {result['non_sarcastic']:.2f}%")
+                st.write(f"Sarcastic: {result['sarcastic']:.2f}%")
 
                 st.subheader("Tamil Translation")
                 st.write(tamil)
