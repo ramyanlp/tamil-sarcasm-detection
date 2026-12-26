@@ -39,7 +39,7 @@ def translate(text, tokenizer, model, device):
                        truncation=True).to(device)
 
     with torch.inference_mode():
-        outputs = model.generate(**inputs, num_beams=5, max_length=256)
+        outputs = model.generate(**inputs, num_beams=5, max_length=256, use_cache=False)
 
     decoded = tokenizer.batch_decode(outputs, skip_special_tokens=True)
     return processor.postprocess_batch(decoded, lang="tam_Taml")[0]
