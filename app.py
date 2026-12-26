@@ -81,10 +81,14 @@ if st.button("Translate and Detect Sarcasm"):
 
                 st.subheader("Tamil Translation")
                 st.write(tamil)
-
+                
                 st.subheader("Sarcasm Prediction")
-                st.write("Sarcastic" if label == 1 else "Non-sarcastic")
-                st.write(f"Confidence: {confidence:.2f}%")
+                st.write(
+                    "Sarcastic" if result["label"] == 1 else "Non-sarcastic"
+                )
+                
+                st.write(f"Non-sarcastic: {result['non_sarcastic']:.2f}%")
+                st.write(f"Sarcastic: {result['sarcastic']:.2f}%")
 
             except Exception as e:
                 st.error(f"Error:{e}")
