@@ -75,5 +75,4 @@ if st.button("Translate and Detect Sarcasm"):
 
             except Exception as e:
                 st.error(f"Error:{e}")
-                st.exception as e:
-                st.error(f"Error: {e}")
+                st.exception as e
