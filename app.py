@@ -74,4 +74,6 @@ if st.button("Translate and Detect Sarcasm"):
                 st.write(f"Confidence: {confidence:.2f}%")
 
             except Exception as e:
+                st.error(f"Error:{e}")
+                st.exception as e:
                 st.error(f"Error: {e}")
