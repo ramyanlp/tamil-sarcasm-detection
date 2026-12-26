@@ -2,7 +2,7 @@
 import streamlit as st
 import torch
 from transformers import AutoTokenizer, AutoModelForSeq2SeqLM, AutoModelForSequenceClassification
-#from IndicTransToolkit import IndicProcessor
+from IndicTransToolkit import IndicProcessor
 
 st.set_page_config(page_title="Tamil Sarcasm Detection", page_icon="🔍")
 st.title("Tamil Sarcasm Detection")
@@ -29,9 +29,7 @@ def load_models():
     classifier = AutoModelForSequenceClassification.from_pretrained(CLASSIFIER).to(device)
 
     return trans_tokenizer, trans_model, classifier_tokenizer, classifier, device
-def translate(text, tokenizer, model, device):
-    return "Translation temporarily disabled"
-'''
+
 def translate(text, tokenizer, model, device):
     processor = IndicProcessor(inference=True)
     batch = processor.preprocess_batch(
@@ -45,7 +43,7 @@ def translate(text, tokenizer, model, device):
 
     decoded = tokenizer.batch_decode(outputs, skip_special_tokens=True)
     return processor.postprocess_batch(decoded, lang="tam_Taml")[0]
-'''
+
 def predict(text, tokenizer, model, device):
     inputs = tokenizer(text, return_tensors="pt",
                        truncation=True, max_length=128).to(device)
