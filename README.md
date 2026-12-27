@@ -8,6 +8,12 @@ An NLP application that translates English news headlines into Tamil and detects
 
 The application accepts an English headline, translates it into Tamil using IndicTrans2, and classifies the translated headline as sarcastic or non-sarcastic using a fine-tuned IndicBERT model.
 
+## Application Screenshot
+
+The following screenshot shows the deployed Tamil Sarcasm Detection application.
+
+![Tamil Sarcasm Detection Application](screenshots/screenshot1.jpg)
+
 ## Features
 
 - English-to-Tamil headline translation.
