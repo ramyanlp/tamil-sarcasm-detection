@@ -135,8 +135,8 @@ if st.button("Translate and Detect Sarcasm"):
             try:
                 tt, tm, ct, cm, device = load_models()
                 tamil = translate(headline, tt, tm, device)
-                result = predict(headline, ct, cm, device)
-                #result = predict(tamil, ct, cm, device)
+                #result = predict(headline, ct, cm, device)
+                result = predict(tamil, ct, cm, device)
 
                 st.subheader("Sarcasm Prediction")
                 st.write("Sarcastic" if result["label"] == 1 else "Non-sarcastic")
