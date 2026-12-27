@@ -74,9 +74,9 @@ st.caption(
 SAMPLE_HEADLINES = {
     "Sarcastic": [
         "Government promises to reduce taxes and introduces three new taxes.",
-        "Company celebrates employee welfare while announcing mass layoffs.",
-        "Minister promises corruption-free governance amid another corruption scandal.",
-        "City launches a traffic reduction plan that creates even more traffic.",
+        "Company celebrates employee welfare and announces mass layoffs.",
+        "Minister promises corruption-free governance inbetween another corruption scandal.",
+        "City launches a traffic reduction plan and creates even more traffic.",
         "School announces improved education facilities despite having no classrooms.",
         "Government promises uninterrupted water supply as residents wait for water tankers.",
         "Hospital celebrates its new healthcare initiative while patients wait for hours.",
@@ -90,7 +90,7 @@ SAMPLE_HEADLINES = {
         "Heavy rainfall is expected in several districts over the next two days.",
         "University introduces scholarships for economically disadvantaged students.",
         "Researchers publish a new study on artificial intelligence applications.",
-        "Indian athletes win medals at an international sporting event.",
+        "Athletes win medals at an international sporting event.",
         "Public transport services are expanded to connect remote villages.",
         "Government announces new healthcare facilities in rural areas.",
         "Students achieve outstanding results in the national examinations."
