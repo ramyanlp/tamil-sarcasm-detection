@@ -138,10 +138,10 @@ if st.button("Translate and Detect Sarcasm"):
                 #result = predict(headline, ct, cm, device)
                 result = predict(tamil, ct, cm, device)
 
-                st.subheader("Sarcasm Prediction")
-                st.write("Sarcastic" if result["label"] == 1 else "Non-sarcastic")
-                st.write(f"Non-sarcastic: {result['non_sarcastic']:.2f}%")
-                st.write(f"Sarcastic: {result['sarcastic']:.2f}%")
+                #st.subheader("Sarcasm Prediction")
+                #st.write("Sarcastic" if result["label"] == 1 else "Non-sarcastic")
+                #st.write(f"Non-sarcastic: {result['non_sarcastic']:.2f}%")
+                #st.write(f"Sarcastic: {result['sarcastic']:.2f}%")
 
                 st.subheader("Tamil Translation")
                 st.write(tamil)
