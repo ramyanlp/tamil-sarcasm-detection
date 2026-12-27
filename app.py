@@ -62,7 +62,70 @@ def predict(text, tokenizer, model, device):
         "sarcastic": float(probabilities[1]) * 100
     }
 
-headline = st.text_area("Enter an English headline")
+# ============================================================
+# SAMPLE HEADLINES
+# ============================================================
+
+st.subheader("Try Sample Headlines")
+st.caption(
+    "Choose a sample headline to explore the Tamil sarcasm detection system."
+)
+
+SAMPLE_HEADLINES = {
+    "Sarcastic": [
+        "Government promises to reduce taxes and introduces three new taxes.",
+        "Company celebrates employee welfare while announcing mass layoffs.",
+        "Minister promises corruption-free governance amid another corruption scandal.",
+        "City launches a traffic reduction plan that creates even more traffic.",
+        "School announces improved education facilities despite having no classrooms.",
+        "Government promises uninterrupted water supply as residents wait for water tankers.",
+        "Hospital celebrates its new healthcare initiative while patients wait for hours.",
+        "Company promises work-life balance and introduces mandatory weekend shifts.",
+        "A school without a campus wants children to play."
+    ],
+
+    "Non-sarcastic": [
+        "Government announces financial assistance for farmers.",
+        "Scientists develop a new method for detecting early-stage cancer.",
+        "Heavy rainfall is expected in several districts over the next two days.",
+        "University introduces scholarships for economically disadvantaged students.",
+        "Researchers publish a new study on artificial intelligence applications.",
+        "Indian athletes win medals at an international sporting event.",
+        "Public transport services are expanded to connect remote villages.",
+        "Government announces new healthcare facilities in rural areas.",
+        "Students achieve outstanding results in the national examinations."
+    ]
+}
+
+if "headline_input" not in st.session_state:
+    st.session_state.headline_input = ""
+
+def select_sample():
+    category = st.session_state.sample_category
+    selected = st.session_state.sample_headline
+
+    if selected != "Choose a headline":
+        st.session_state.headline_input = selected
+
+st.selectbox(
+    "Select headline category",
+    ["Sarcastic", "Non-sarcastic"],
+    key="sample_category"
+)
+
+selected_category = st.session_state.sample_category
+
+st.selectbox(
+    "Choose a sample headline",
+    ["Choose a headline"] + SAMPLE_HEADLINES[selected_category],
+    key="sample_headline",
+    on_change=select_sample
+)
+
+headline = st.text_area(
+    "Enter an English headline",
+    key="headline_input"
+)
 
 if st.button("Translate and Detect Sarcasm"):
     if not headline.strip():
