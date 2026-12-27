@@ -1,69 +1,113 @@
-
 # Tamil Sarcasm Detection
 
-An NLP application that translates English headlines into Tamil and detects sarcasm using transformer-based models.
+An NLP application that translates English news headlines into Tamil and detects sarcasm using transformer-based models.
+
+## Live Demo
+
+**[Try the Tamil Sarcasm Detection Application](https://tamil-sarcasm-detection.streamlit.app/)**
+
+The application accepts an English headline, translates it into Tamil using IndicTrans2, and classifies the translated headline as sarcastic or non-sarcastic using a fine-tuned IndicBERT model.
+
+## Features
+
+- English-to-Tamil headline translation.
+- Transformer-based Tamil sarcasm classification.
+- Probability scores for sarcastic and non-sarcastic predictions.
+- Sample sarcastic and non-sarcastic headlines for interactive testing.
+- Interactive web interface built using Streamlit.
 
 ## Workflow
 
-English Headline → IndicTrans2 Translation → Tamil Text → IndicBERT Classification → Prediction
+English Headline → IndicTrans2 Translation → Tamil Text → Fine-tuned IndicBERT → Sarcasm Prediction
 
 ## Models
 
-- **Translation:** AI4Bharat IndicTrans2
-- **Classification:** Fine-tuned AI4Bharat IndicBERTv2
+**1. Translation Model**
 
-## Dataset and Model Attribution
+- Model: [AI4Bharat IndicTrans2](https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M)
+- Task: English-to-Tamil translation.
 
-### Dataset
+**2. Sarcasm Classification Model**
+
+- Model: [RamyaL/IndicBERT-Tamil-Sarcasm](https://huggingface.co/RamyaL/IndicBERT-Tamil-Sarcasm)
+- Base model: [AI4Bharat IndicBERTv2](https://huggingface.co/ai4bharat/IndicBERTv2-MLM-only)
+- Task: Binary Tamil sarcasm classification.
+
+## Dataset
 
 **News Headlines Dataset for Sarcasm Detection**
 
-- Author: Rishabh Misra
+- Original dataset author: Rishabh Misra.
 - Source: [Kaggle – News Headlines Dataset for Sarcasm Detection](https://www.kaggle.com/datasets/rmisra/news-headlines-dataset-for-sarcasm-detection)
-- Licence: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
-- Citation:
-  - Misra, R., & Arora, P. (2023). Sarcasm Detection using News Headlines Dataset. *AI Open, 4*, 13–18. https://doi.org/10.1016/j.aiopen.2023.01.001
-  - Misra, R., & Grover, J. (2021). *Sculpting Data for ML: The First Act of Machine Learning*.
+- Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-The dataset was used for English-to-Tamil translation, preprocessing and sarcasm classification experiments.
+The English news headlines were translated into Tamil using IndicTrans2 and used for preprocessing, model fine-tuning and evaluation.
 
-### Pretrained Models
+**Citation:**
 
-**1. IndicTrans2 – English to Tamil Translation**
+Misra, R., & Arora, P. (2023). Sarcasm Detection using News Headlines Dataset. *AI Open, 4*, 13–18. https://doi.org/10.1016/j.aiopen.2023.01.001
 
-- Developed by: AI4Bharat
-- Model: [ai4bharat/indictrans2-en-indic-dist-200M](https://huggingface.co/ai4bharat/indictrans2-en-indic-dist-200M)
-- Licence: MIT
-- Citation: Gala, J., et al. (2023). IndicTrans2: Towards High-Quality and Accessible Machine Translation Models for all 22 Scheduled Indian Languages. *Transactions on Machine Learning Research*.
+## Model Evaluation
 
-**2. IndicBERTv2 – Tamil Sarcasm Classification**
+The fine-tuned IndicBERT model was evaluated on a held-out test set.
 
-- Developed by: AI4Bharat
-- Model: [ai4bharat/IndicBERTv2-MLM-only](https://huggingface.co/ai4bharat/IndicBERTv2-MLM-only)
-- Licence: MIT
-- Citation: Doddapaneni, S., et al. (2023). Towards Leaving No Indic Language Behind: Building Monolingual Corpora, Benchmark and Models for Indic Languages. *Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics*, 12402–12426. https://doi.org/10.18653/v1/2023.acl-long.693
+| Metric | Score |
+|---|---:|
+| Accuracy | 88.25% |
+| Macro Precision | 88.38% |
+| Macro Recall | 88.10% |
+| Macro F1-score | 88.19% |
 
-The pretrained IndicBERTv2 model was fine-tuned for the Tamil sarcasm classification task.
-The original IndicTrans2 and IndicBERTv2 models are used under their respective MIT Licences. Please refer to their original model repositories for the complete licence terms and attribution requirements.
-
-## Initial Results
-
-Test accuracy: Approximately 88%
+These results represent the model's evaluation on the held-out test dataset, not the accuracy of every individual live prediction.
 
 ## Technologies
 
-Python, PyTorch, Hugging Face Transformers, IndicTrans2, IndicBERT and Streamlit.
+- Python
+- PyTorch
+- Hugging Face Transformers
+- IndicBERTv2
+- IndicTrans2
+- Streamlit
 
 ## Run Locally
 
-Install dependencies:
+### 1. Clone the repository
 
+```bash
+git clone https://github.com/ramyanlp/tamil-sarcasm-detection.git
+cd tamil-sarcasm-detection
+```
+
+### 2. Install dependencies
+
+```bash
 pip install -r requirements.txt
+```
 
-Add your Hugging Face token to `.streamlit/secrets.toml`:
+### 3. Configure Hugging Face access
 
-HF_TOKEN = "your_token"
+Create `.streamlit/secrets.toml`:
 
-Run:
+```toml
+HF_TOKEN = "your_hugging_face_token"
+```
 
+### 4. Run the application
+
+```bash
 streamlit run app.py
+```
+
+## Acknowledgements
+
+- AI4Bharat for IndicTrans2 and IndicBERTv2.
+- Rishabh Misra for the News Headlines Dataset for Sarcasm Detection.
+- Hugging Face for the Transformers ecosystem.
+- Streamlit for application deployment.
+
+## Future Work
+
+- Investigating clause-level sentiment features for Tamil sarcasm detection.
+- Exploring improved clause segmentation approaches.
+- Evaluating sentiment-enhanced classification architectures.
+- Extending evaluation to additional Tamil text domains.
